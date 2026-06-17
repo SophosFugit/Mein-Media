@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mein Media - Personal Library</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">🎬 Mein Media</h1>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search media..." class="search-input">
+          <button id="searchBtn" class="btn btn-primary">Search</button>
+        </div>
+        <button id="crawlBtn" class="btn btn-secondary">↻ Crawl</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="filter-section">
+          <h3>Filters</h3>
+          <div class="filter-group">
+            <label>
+              <input type="radio" name="type" value="all" checked> All Media
+            </label>
+            <label>
+              <input type="radio" name="type" value="video"> Videos
+            </label>
+            <label>
+              <input type="radio" name="type" value="audio"> Audio
+            </label>
+            <label>
+              <input type="radio" name="type" value="image"> Images
+            </label>
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <h3>Library Stats</h3>
+          <div class="stat-item">
+            <span class="stat-label">Total Items:</span>
+            <span class="stat-value" id="statTotal">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Videos:</span>
+            <span class="stat-value" id="statVideos">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Audio:</span>
+            <span class="stat-value" id="statAudio">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Images:</span>
+            <span class="stat-value" id="statImages">-</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Total Size:</span>
+            <span class="stat-value" id="statSize">-</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Gallery -->
+      <main class="gallery-section">
+        <div class="view-controls">
+          <button class="view-btn active" data-view="grid">⊞ Grid</button>
+          <button class="view-btn" data-view="list">☰ List</button>
+          <select id="sortSelect" class="sort-select">
+            <option value="filename">Sort: Filename</option>
+            <option value="size">Sort: Size</option>
+            <option value="created_at">Sort: Date</option>
+            <option value="duration">Sort: Duration</option>
+          </select>
+        </div>
+        <div id="mediaGallery" class="media-gallery grid-view"></div>
+        <div class="pagination">
+          <button id="prevBtn" class="btn btn-secondary" disabled>← Previous</button>
+          <span id="pageInfo">Page 1</span>
+          <button id="nextBtn" class="btn btn-secondary">Next →</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- Player Modal -->
+    <div id="playerModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Media Player</h2>
+          <button class="close-btn" onclick="closePlayer()">×</button>
+        </div>
+        <div class="player-container">
+          <video id="videoPlayer" class="media-player" controls></video>
+          <audio id="audioPlayer" class="media-player" controls></audio>
+          <img id="imageViewer" class="media-player image-viewer" />
+        </div>
+        <div class="player-info" id="playerInfo"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="library.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
